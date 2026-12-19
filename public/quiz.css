@@ -1,0 +1,9 @@
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields input:read-only{background:#eef4f0}
+.taking{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin:32px auto;align-items:start;max-width:1020px}
+.reviewed{display:block;max-width:750px}
+.clock{position:sticky;top:14px;text-align:center;gap:9px;z-index:2}
+.clock output{font:bold 36px monospace;color:var(--green)}
+.clock .urgent{color:#b73030}
+progress{width:100%;accent-color:var(--green)}
+@media(max-width:760px){.taking{grid-template-columns:100%;margin-top:14px;gap:12px}.clock{top:0;padding:10px;grid-template-columns:1fr 1fr;align-items:center;gap:4px}.clock output{font-size:25px}.clock strong,.clock progress{display:none}.clock button{padding:6px;font-size:14px}.clock .muted{font-size:12px}}

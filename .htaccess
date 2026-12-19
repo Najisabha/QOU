@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep requests already under /public/ unchanged
+    RewriteRule ^public/ - [L]
+
+    # Hostinger often drops a stub robots.txt in public_html that blocks Googlebot.
+    # Always serve our canonical file from public/ (identical copy also ships at repo root).
+    RewriteRule ^robots\.txt$ public/robots.txt [L]
+
+    # Other AI/SEO discovery files go through Laravel.
+    RewriteRule ^(sitemap\.xml|llms\.txt|index\.md)$ public/index.php [L,QSA]
+    RewriteRule ^\.well-known/(.*)$ public/index.php [L,QSA]
+    RewriteRule ^mcp(/.*)?$ public/index.php [L,QSA]
+
+    # Serve existing files/directories from public/
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Everything else → Laravel front controller
+    RewriteRule ^(.*)$ public/index.php [L,QSA]
+</IfModule>
